@@ -1,0 +1,39 @@
+# Python & Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build & Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Tests & Linters
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local Planning & Secrets
+PLAN.md
+.env
+.env.*
+*.pem
+*.key
+
+# Model Weights & Raw Tensors
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

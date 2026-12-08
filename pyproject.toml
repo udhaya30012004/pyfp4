@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyfp4"
+version = "0.1.0"
+description = "Pure-PyTorch Blackwell NVFP4 quantization (SmoothQuant + FP64 GPTQ + Adaptive 4/6) for SGLang, vLLM, and TensorRT-LLM"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Udhaya" },
+]
+keywords = [
+    "quantization",
+    "nvfp4",
+    "fp4",
+    "pytorch",
+    "llm",
+    "gptq",
+    "smoothquant",
+    "blackwell",
+    "sglang",
+    "vllm",
+    "tensorrt-llm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.45.0",
+    "safetensors>=0.4.5",
+    "accelerate>=1.0.0",
+    "datasets>=2.20.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "build>=1.2.0",
+    "twine>=6.1.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+pyfp4 = "pyfp4.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/udhaya30012004/pyfp4"
+Repository = "https://github.com/udhaya30012004/pyfp4"
+Issues = "https://github.com/udhaya30012004/pyfp4/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pyfp4 = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
